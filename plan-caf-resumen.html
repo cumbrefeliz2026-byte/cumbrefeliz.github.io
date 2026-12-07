@@ -86,6 +86,17 @@ table.rit small{ display:block; font-size:12px; color:var(--muted); }
 .test{ padding:8px 11px; border-radius:10px; background:var(--band); font-size:13px; line-height:1.45; }
 .test b{ display:block; font:600 15px/1.25 var(--font-display); color:var(--verde); }
 
+.otros{ margin-top:6px; font:600 10.5px/1.4 var(--font-mono); letter-spacing:.03em; color:var(--muted); }
+.sub a{ color:var(--accent); }
+.metasel{ display:flex; gap:6px; margin-top:10px; }
+.metasel button{ appearance:none; flex:1; min-height:44px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:var(--verde); font:700 17px/1 var(--font-display); cursor:pointer; }
+.metasel button[aria-pressed=true]{ background:var(--verde); border-color:var(--verde); color:#fff; }
+.metasel button:focus-visible{ outline:2.5px solid var(--accent); outline-offset:2px; }
+.zonas{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; }
+.zonas li{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; align-items:baseline; padding:8px 11px 8px 12px; border-radius:10px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--c); }
+.zonas b{ font:600 15.5px/1.2 var(--font-display); color:var(--ink); }
+.zonas .p{ font:700 16px/1.2 var(--font-display); color:var(--verde); white-space:nowrap; text-align:right; }
+.zonas .i{ grid-column:1 / -1; font-size:12.5px; line-height:1.4; color:var(--muted); }
 /* comer y beber */
 .bloque{ margin-top:10px; padding:9px 12px 10px 14px; border-radius:10px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--c); }
 .bloque .k{ display:block; font:600 16px/1.2 var(--font-display); color:var(--verde); }
@@ -145,31 +156,8 @@ footer{ padding-top:4px; font:500 11.5px/1.5 var(--font-mono); color:var(--muted
 
   <section class="card" aria-labelledby="t-sem">
     <h2 id="t-sem">Las 11 semanas que quedan</h2>
-    <p class="sub">Los días de calidad y el fondo largo. Los hitos van en dorado.</p>
-    <ul class="wks" id="wks">
-      <li class="wk" data-n="8" style="--c:#2F5B41"><div class="wh"><b>Sem 8</b><span>7–13 dic</span><em>75<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>Fartlek corto</div><div class="hit"><i>Jue</i>Test 10K</div><div class="hit"><i>Dom</i>Primer 25K</div></div></li>
-      <li class="wk" data-n="9" style="--c:#2F5B41"><div class="wh"><b>Sem 9</b><span>14–20 dic</span><em>78<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>6 × 1 km a ritmo 10K</div><div><i>Jue</i>2 × 5 km a ritmo maratón</div><div><i>Dom</i>28 km en La Azulita</div></div></li>
-      <li class="wk" data-n="10" style="--c:#2F5B41"><div class="wh"><b>Sem 10</b><span>21–27 dic</span><em>86<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>8 × 800 m en pista</div><div><i>Jue</i>Fartlek 10 × 2 min</div><div class="hit"><i>Dom</i>Primer 30K, 8 a ritmo maratón</div></div></li>
-      <li class="wk" data-n="11" style="--c:#4A80D9"><div class="wh"><b>Sem 11</b><span>28 dic – 3 ene</span><em>85<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>3 × 3 km a umbral</div><div><i>Jue</i>10 km a ritmo maratón</div><div><i>Dom</i>25 km progresivo</div></div></li>
-      <li class="wk" data-n="12" style="--c:#4A80D9"><div class="wh"><b>Sem 12</b><span>4–10 ene</span><em>60<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>Viaje a Caracas</div><div><i>Jue</i>5 × 1 km a umbral</div><div class="hit"><i>Dom</i>Test 21K</div></div></li>
-      <li class="wk" data-n="13" style="--c:#4A80D9"><div class="wh"><b>Sem 13</b><span>11–17 ene</span><em>91<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>Fartlek 5 × 3 min</div><div><i>Jue</i>3 × 3 km a ritmo maratón</div><div class="hit"><i>Dom</i>32 km, 10 a ritmo maratón</div></div></li>
-      <li class="wk" data-n="14" style="--c:#4A80D9"><div class="wh"><b>Sem 14</b><span>18–24 ene</span><em>73<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>Fartlek suave</div><div><i>Jue</i>5 × 1 km a ritmo 10K</div><div><i>Dom</i>25 km relajados</div></div></li>
-      <li class="wk" data-n="15" style="--c:#E06E96"><div class="wh"><b>Sem 15</b><span>25–31 ene</span><em>88<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>3 × 3 km a umbral</div><div><i>Jue</i>Fartlek 8 × 2 min</div><div class="hit"><i>Dom</i>Ensayo: 35 km, 10 a ritmo maratón</div></div></li>
-      <li class="wk" data-n="16" style="--c:#F2B90F"><div class="wh"><b>Sem 16</b><span>1–7 feb</span><em>74<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>Fartlek suave</div><div><i>Jue</i>2 × 4 km a ritmo maratón</div><div><i>Dom</i>24 km, 8 a ritmo maratón</div></div></li>
-      <li class="wk" data-n="17" style="--c:#F2B90F"><div class="wh"><b>Sem 17</b><span>8–14 feb</span><em>57<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>6 × 800 m</div><div><i>Jue</i>5 km a ritmo maratón</div><div><i>Dom</i>16 km, 4 a ritmo maratón</div></div></li>
-      <li class="wk" data-n="18" style="--c:#F2B90F"><div class="wh"><b>Sem 18</b><span>15–21 feb</span><em>42,2<small>km</small></em></div>
-        <div class="ses"><div><i>Mar</i>4 × 1 km a ritmo maratón</div><div><i>Jue</i>5 km + strides</div><div class="hit"><i>Dom</i>Maratón CAF</div></div></li>
-    </ul>
+    <p class="sub">Ritmos en min/km para tu meta <b id="m-sem">3:45</b> (<a href="#zonas">cambiar</a>). Toda sesión de calidad lleva calentamiento de 2–3 km en Z1 + 4 strides y vuelta a la calma de 2 km en Z1. Hitos en dorado.</p>
+    <ul class="wks" id="wks"></ul>
     <div class="leyenda" aria-hidden="true">
       <span><i style="background:#2F5B41"></i>Construcción</span>
       <span><i style="background:#4A80D9"></i>Específica</span>
@@ -178,16 +166,16 @@ footer{ padding-top:4px; font:500 11.5px/1.5 var(--font-mono); color:var(--muted
     </div>
   </section>
 
-  <section class="card" aria-labelledby="t-rit">
-    <h2 id="t-rit">Mis ritmos</h2>
-    <p class="sub">En min/km, según la meta.</p>
-    <table class="rit">
-      <tr><th></th><th>3:35</th><th>3:45</th><th>3:55</th></tr>
-      <tr><td>Ritmo maratón</td><td>5:06</td><td>5:20</td><td>5:34</td></tr>
-      <tr><td>Umbral<small>Cómodamente duro</small></td><td>4:50</td><td>5:02</td><td>5:15</td></tr>
-      <tr><td>Ritmo 10K</td><td>4:40</td><td>4:50</td><td>5:00</td></tr>
-      <tr><td colspan="4">Z2<small>Conversacional, FC debajo de 140–145</small></td></tr>
-    </table>
+  <section class="card" aria-labelledby="t-rit" id="zonas">
+    <h2 id="t-rit">Mis zonas y ritmos</h2>
+    <p class="sub">Elige tu meta: el plan se ajusta. Hasta el test de 10K, usa 3:45.</p>
+    <div class="metasel" role="group" aria-label="Meta de carrera">
+      <button type="button" data-m="3:35" aria-pressed="false">3:35</button>
+      <button type="button" data-m="3:45" aria-pressed="true">3:45</button>
+      <button type="button" data-m="3:55" aria-pressed="false">3:55</button>
+    </div>
+    <ul class="zonas" id="zonas-l"></ul>
+    <p class="sub" style="margin-top:8px">FC aproximada: se ajusta con tu test de 10K (tu FC media ≈ techo de Z4).</p>
     <div class="tests">
       <div class="test"><b>Test 10K · jueves 10 dic</b>45:30 o menos → 3:35<br>Hasta 48:00 → 3:45<br>Hasta 51:00 → 3:55</div>
       <div class="test"><b>Test 21K · domingo 10 ene</b>Fija tu ritmo de carrera:<br>1:42 o menos → 5:06<br>Hasta 1:47 → 5:20<br>Hasta 1:52 → 5:34</div>
@@ -245,13 +233,27 @@ footer{ padding-top:4px; font:500 11.5px/1.5 var(--font-mono); color:var(--muted
     <a href="mis-42.html">Mi story del día</a>
   </nav>
 
-  <footer>Resumen del plan v9 · 6 dic 2026<br>© 2026 Alita</footer>
+  <footer>Resumen del plan v10 · 6 dic 2026 · basado en Pfitzinger 18/55 y Daniels<br>© 2026 Alita</footer>
 </main>
 
 <script>
 (function () {
   "use strict";
   var START = new Date(2026, 9, 19), RACE = new Date(2027, 1, 21);
+  var PACES = {"3:35": {"Z1": "más lento que 6:30", "Z2": "6:00–6:30", "RM": "5:06", "UM": "4:50", "P10": "4:40", "P5": "4:30", "P5x800": "3:36", "P10x800": "3:44", "UMx3k": "14:30"}, "3:45": {"Z1": "más lento que 6:45", "Z2": "6:10–6:45", "RM": "5:20", "UM": "5:02", "P10": "4:50", "P5": "4:43", "P5x800": "3:46", "P10x800": "3:52", "UMx3k": "15:06"}, "3:55": {"Z1": "más lento que 7:00", "Z2": "6:20–7:00", "RM": "5:34", "UM": "5:15", "P10": "5:00", "P5": "4:56", "P5x800": "3:57", "P10x800": "4:00", "UMx3k": "15:45"}};
+  var WK = [{"n": 8, "f": "7–13 dic", "c": "#2F5B41", "km": "75", "s": ["Fartlek 6 × (1 min a {P10} / 2 min trote)", "Test 10K", "Primer 25K en Z2 ({Z2})"], "h": [1, 2], "o": "Mié 12 km en Z2 · Vie 10 km suaves · Sáb 6 km + strides"}, {"n": 9, "f": "14–20 dic", "c": "#2F5B41", "km": "78", "s": ["6 × 1 km a {P10} · rec. 2:30 trote", "2 × 5 km a {RM} · rec. 1 km trote", "28 km en Z2 · La Azulita"], "h": [], "o": "Mié 14 km en Z2 · Vie viaje · Sáb 8 km + strides"}, {"n": 10, "f": "21–27 dic", "c": "#2F5B41", "km": "86", "s": ["8 × 800 m a {P5} · rec. 400 m trote", "10 × (2 min a {UM} / 1 min trote)", "Primer 30K: 22 en Z2 + 8 a {RM}"], "h": [2], "o": "Mié 14 km en Z2 · Vie 10 km suaves · Sáb 6 km + strides"}, {"n": 11, "f": "28 dic – 3 ene", "c": "#4A80D9", "km": "85", "s": ["3 × 3 km a {UM} · rec. 3 min trote", "10 km continuos a {RM}", "25 km: 15 en Z2 + 10 progresivos hasta {RM}"], "h": [], "o": "Mié 14 km en Z2 · Vie 10 km suaves · Sáb 6 km + strides"}, {"n": 12, "f": "4–10 ene", "c": "#4A80D9", "km": "60", "s": ["Viaje a Caracas", "5 × 1 km a {UM} · rec. 1 min", "Test 21K"], "h": [2], "o": "Mié 12 km en Z2 · Vie 8 km suaves · Sáb 5 km + strides"}, {"n": 13, "f": "11–17 ene", "c": "#4A80D9", "km": "91", "s": ["5 × (3 min a {P10} / 2 min trote)", "3 × 3 km a {RM} · rec. 1 km trote", "32 km: 22 en Z2 + 10 a {RM}"], "h": [2], "o": "Mié 15 km en Z2 · Vie 10 km suaves · Sáb 6 km + strides"}, {"n": 14, "f": "18–24 ene", "c": "#4A80D9", "km": "73", "s": ["Fartlek suave 6 × (1 min vivo / 2 min trote)", "5 × 1 km a {P10} · rec. 2:30 trote", "25 km relajados en Z2"], "h": [], "o": "Mié 13 km en Z2 · Vie 8 km suaves · Sáb 6 km + strides"}, {"n": 15, "f": "25–31 ene", "c": "#E06E96", "km": "88", "s": ["3 × 3 km a {UM} · rec. 2 min trote", "8 × (2 min a {P10} / 1 min trote)", "Ensayo 35 km: 25 en Z2 + 10 a {RM}"], "h": [2], "o": "Mié 15 km en Z2 · Vie 8 km suaves · Sáb 5 km + strides"}, {"n": 16, "f": "1–7 feb", "c": "#F2B90F", "km": "74", "s": ["Fartlek suave 6 × (1 min vivo / 2 min trote)", "2 × 4 km a {RM} · rec. 1 km trote", "24 km: 16 en Z2 + 8 a {RM}"], "h": [], "o": "Mié 13 km en Z2 · Vie 8 km suaves · Sáb 6 km + strides"}, {"n": 17, "f": "8–14 feb", "c": "#F2B90F", "km": "57", "s": ["6 × 800 m a {P10} · rec. 400 m trote", "5 km continuos a {RM}", "16 km: 12 en Z2 + 4 a {RM}"], "h": [], "o": "Mié 10 km en Z2 · Vie 6 km suaves · Sáb 5 km + strides"}, {"n": 18, "f": "15–21 feb", "c": "#F2B90F", "km": "42,2", "s": ["4 × 1 km a {RM} · rec. 1 min", "4 km + 4 strides", "Maratón CAF a {RM}"], "h": [2], "o": "Mié 6 km suaves · Vie descanso · Sáb 4 km + strides"}];
+  var ZON = [
+    { c:"#B9C4B5", z:"Z1 · Recuperación", k:"Z1", t:"FC ≈ menos de 130 · puedes cantar" },
+    { c:"#8FBF8A", z:"Z2 · Aeróbico", k:"Z2", t:"FC ≈ 130–145 · frases completas · fondos" },
+    { c:"#4A80D9", z:"Z3 · Ritmo maratón", k:"RM", t:"FC ≈ 146–155 · frases cortas, controlado" },
+    { c:"#F2B90F", z:"Z4 · Umbral", k:"UM", t:"FC ≈ 156–165 · cómodamente duro" },
+    { c:"#E06E96", z:"Z5 · Ritmo 10K", k:"P10", t:"FC ≈ más de 165 · palabras sueltas" },
+    { c:"#B8456F", z:"Z5 · Ritmo 5K", k:"P5", t:"FC ≈ más de 165 · muy duro pero parejo" }
+  ];
+  var meta = "3:45";
+  try { var mg = localStorage.getItem("caf-meta"); if (PACES[mg]) meta = mg; } catch (e) {}
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  function fill(t) { return t.replace(/\{(\w+)\}/g, function (_, k) { return PACES[meta][k] || ""; }); }
   var TOT = [8.5, 0, 17, 36.5, 38.5, 41, 88, 75, 78, 86, 85, 60, 91, 73, 88, 74, 57, 65.2];
   var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   var dias = Math.round((RACE - hoy) / 864e5);
@@ -266,16 +268,33 @@ footer{ padding-top:4px; font:500 11.5px/1.5 var(--font-mono); color:var(--muted
   document.getElementById("s-km").textContent = nkm(TOT[nc - 1]);
 
   var marcada = n < 8 ? 8 : n;
-  Array.prototype.forEach.call(document.querySelectorAll(".wk"), function (li) {
-    var w = +li.getAttribute("data-n");
-    if (w < n) li.classList.add("past");
-    if (w === marcada) {
-      li.classList.add("now");
-      var t = document.createElement("span"); t.className = "tag";
-      t.textContent = n < 8 ? "próxima" : "esta semana";
-      li.querySelector(".wh span").after(t);
-    }
+  function semanas() {
+    document.getElementById("wks").innerHTML = WK.map(function (w) {
+      var tag = w.n === marcada ? '<span class="tag">' + (n < 8 ? "próxima" : "esta semana") + '</span>' : '';
+      var ses = ["Mar", "Jue", "Dom"].map(function (d, i) {
+        return '<div' + (w.h.indexOf(i) >= 0 ? ' class="hit"' : '') + '><i>' + d + '</i>' + esc(fill(w.s[i])) + '</div>';
+      }).join('');
+      return '<li class="wk' + (w.n < n ? ' past' : '') + (w.n === marcada ? ' now' : '') + '" style="--c:' + w.c + '"><div class="wh"><b>Sem ' + w.n + '</b><span>' + w.f + '</span>' + tag +
+        '<em>' + w.km + '<small>km</small></em></div><div class="ses">' + ses + '</div><div class="otros">' + esc(w.o) + '</div></li>';
+    }).join('');
+    document.getElementById("m-sem").textContent = meta;
+  }
+  function zonas() {
+    document.getElementById("zonas-l").innerHTML = ZON.map(function (z) {
+      return '<li style="--c:' + z.c + '"><b>' + z.z + '</b><span class="p">' + esc(PACES[meta][z.k]) + '</span><span class="i">' + z.t + '</span></li>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll(".metasel button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-m") === meta ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".metasel button"), function (b) {
+    b.addEventListener("click", function () {
+      meta = b.getAttribute("data-m");
+      try { localStorage.setItem("caf-meta", meta); } catch (e) {}
+      zonas(); semanas();
+    });
   });
+  semanas(); zonas();
 })();
 </script>
 </body>
