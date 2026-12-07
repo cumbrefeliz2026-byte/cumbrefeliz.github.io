@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- Mi plan CAF en una página. © 2026 Alita. Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E2E9DB">
+<meta name="color-scheme" content="only light">
+<meta name="author" content="Alita">
+<title>Mi plan CAF en una página</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@500;600&display=swap">
+<style>
+/* Resumen de una página: banda con cuenta regresiva; semana tipo; las 11 semanas que quedan (martes, jueves, domingo y km, la semana actual marcada); ritmos y tests; comer y beber; día de carrera. */
+:root{
+  color-scheme:only light;
+  --paper:#EEF2EA; --band:#E2E9DB; --panel:#F9FBF6; --ink:#15251B; --muted:#556659; --line:#C4CFBF;
+  --verde:#1E4A3B; --accent:#2F5B41; --chip:#E6EEDF; --oro:#F2B90F; --oro-bg:#FCEFC4;
+  --t-des:#B9C4B5; --t-sua:#8FBF8A; --t-cal:#E06E96; --t-lar:#4A80D9;
+  --font-display:"Fredoka","Nunito",system-ui,sans-serif;
+  --font-body:"Overpass","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"Overpass Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; }
+body{ background:var(--paper); color:var(--ink); font:400 15px/1.5 var(--font-body); }
+.wrap{ max-width:560px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+
+.band{ background:var(--band); }
+.band .wrap{ padding-top:max(22px, env(safe-area-inset-top, 0px)); padding-bottom:18px; }
+.name{ display:block; font:600 clamp(44px, 12vw, 56px)/1 var(--font-display); color:var(--verde); letter-spacing:-.01em; }
+.tagline{ margin:12px 0 0; font:600 11px/1.2 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+h1{ margin:6px 0 4px; font:600 clamp(30px, 8.6vw, 40px)/1.04 var(--font-display); color:var(--verde); }
+.meta{ margin:0; color:var(--muted); font-size:14.5px; }
+.metas{ display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+.metas span{ padding:4px 10px 3px; border-radius:999px; background:var(--panel); font:600 12px/1.3 var(--font-mono); letter-spacing:.04em; color:var(--accent); }
+.metas b{ color:var(--verde); }
+.stats{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:12px; }
+.stat{ background:var(--panel); border-radius:12px; padding:10px 10px 8px; }
+.stat b{ display:block; font:700 26px/1 var(--font-display); color:var(--verde); font-variant-numeric:tabular-nums; }
+.stat span{ display:block; margin-top:4px; font:600 10px/1.25 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+
+main.wrap{ padding-top:16px; padding-bottom:40px; display:grid; gap:14px; }
+.card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+h2{ margin:0; font:600 22px/1.1 var(--font-display); color:var(--verde); }
+.sub{ margin:2px 0 0; font-size:13.5px; color:var(--muted); }
+.lbl{ font:600 10.5px/1.3 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+
+/* semana tipo */
+.tipo{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:5px; }
+.tipo li{ display:grid; grid-template-columns:40px minmax(0,1fr); gap:8px; align-items:baseline; padding:7px 10px 6px; border-radius:10px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--t); }
+.tipo .d{ font:600 11px/1.2 var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.tipo b{ font:600 15.5px/1.2 var(--font-display); color:var(--ink); }
+.tipo span{ display:block; font-size:13px; line-height:1.4; color:#2C3B31; }
+.regla{ margin:10px 0 0; padding:9px 11px; border-radius:10px; background:var(--band); font-size:13.5px; line-height:1.45; }
+
+/* semanas */
+.wks{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; }
+.wk{ padding:8px 10px 9px 12px; border-radius:10px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--c); }
+.wk.past{ opacity:.55; }
+.wk.now{ border-color:var(--verde); border-left-color:var(--c); box-shadow:0 0 0 2px var(--verde) inset; }
+.wh{ display:flex; align-items:baseline; gap:8px; }
+.wh b{ font:600 15px/1.2 var(--font-display); color:var(--verde); }
+.wh span{ font:600 11px/1.2 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.wh em{ margin-left:auto; font:700 15px/1 var(--font-display); font-style:normal; color:var(--verde); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.wh em small{ font:600 10px/1 var(--font-mono); color:var(--muted); margin-left:2px; }
+.wh .tag{ padding:1px 6px 0; border-radius:999px; background:var(--verde); color:#fff; font:600 9.5px/1.5 var(--font-mono); letter-spacing:.05em; text-transform:uppercase; }
+.ses{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:6px; }
+.ses div{ padding:5px 7px 5px; border-radius:8px; background:var(--chip); font-size:12.5px; line-height:1.3; }
+.ses div i{ display:block; font:600 9.5px/1.3 var(--font-mono); font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.ses div.hit{ background:var(--oro-bg); box-shadow:inset 0 0 0 1.5px var(--oro); font-weight:700; }
+.leyenda{ display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:8px; font:600 10px/1.3 var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.leyenda i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+
+/* ritmos */
+table.rit{ width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+table.rit th{ font:600 10.5px/1.3 var(--font-mono); letter-spacing:.06em; color:var(--muted); text-align:right; padding:0 0 4px 8px; }
+table.rit td{ padding:7px 0; border-top:1px solid var(--line); vertical-align:baseline; }
+table.rit td:not(:first-child){ text-align:right; font:700 15px/1.2 var(--font-display); color:var(--verde); white-space:nowrap; padding-left:8px; }
+table.rit small{ display:block; font-size:12px; color:var(--muted); }
+.tests{ display:grid; gap:6px; margin-top:10px; }
+.test{ padding:8px 11px; border-radius:10px; background:var(--band); font-size:13px; line-height:1.45; }
+.test b{ display:block; font:600 15px/1.25 var(--font-display); color:var(--verde); }
+
+/* comer y beber */
+.bloque{ margin-top:10px; padding:9px 12px 10px 14px; border-radius:10px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--c); }
+.bloque .k{ display:block; font:600 16px/1.2 var(--font-display); color:var(--verde); }
+.bloque ul{ margin:4px 0 0; padding-left:18px; display:grid; gap:3px; font-size:13.5px; line-height:1.45; }
+.bloque b{ color:var(--verde); }
+table.gh{ width:100%; border-collapse:collapse; margin:6px 0 2px; font-size:13.5px; }
+table.gh td{ padding:5px 0; border-top:1px solid var(--line); }
+table.gh tr:first-child td{ border-top:0; }
+table.gh td:last-child{ text-align:right; font:700 14.5px/1.2 var(--font-display); color:var(--verde); white-space:nowrap; padding-left:8px; }
+
+/* carrera */
+.linea{ list-style:none; margin:10px 0 0; padding:0; display:grid; }
+.linea li{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:10px; align-items:baseline; padding:7px 0; border-top:1px solid var(--line); font-size:13.5px; line-height:1.45; }
+.linea li:first-child{ border-top:0; }
+.linea .f{ font:600 11px/1.3 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.linea b{ color:var(--verde); }
+.cabeza{ margin-top:10px; padding:11px 13px; border-radius:12px; background:var(--verde); color:#F3F5EF; font-size:13.5px; line-height:1.45; }
+.cabeza .lbl{ color:#A9C6A1; }
+.cabeza p{ margin:3px 0 0; font:600 16px/1.3 var(--font-display); }
+
+.links{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.links a{ display:block; padding:12px; border-radius:12px; background:var(--verde); color:#fff; text-decoration:none; font:600 15px/1.2 var(--font-display); text-align:center; }
+.links a:focus-visible{ outline:2.5px solid var(--accent); outline-offset:2px; }
+footer{ padding-top:4px; font:500 11.5px/1.5 var(--font-mono); color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <span class="name">Alita</span>
+    <p class="tagline">42 a los 42 · Maratón CAF</p>
+    <h1>Mi plan CAF en una página</h1>
+    <p class="meta">Domingo 21 de febrero de 2027. Tranquila, sin lesiones y bajo 4 horas.</p>
+    <div class="metas"><span>A <b>3:35</b></span><span>B <b>3:45</b></span><span>C <b>3:55</b></span></div>
+    <div class="stats">
+      <div class="stat"><b id="s-dias">–</b><span id="s-dias-t">días para la carrera</span></div>
+      <div class="stat"><b id="s-sem">–</b><span>semana de 18</span></div>
+      <div class="stat"><b id="s-km">–</b><span>km esta semana</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="t-tipo">
+    <h2 id="t-tipo">Mi semana tipo</h2>
+    <ul class="tipo">
+      <li style="--t:var(--t-des)"><span class="d">Lun</span><div><b>Descanso total</b></div></li>
+      <li style="--t:var(--t-cal)"><span class="d">Mar</span><div><b>Series o fartlek</b><span>Para buscar el ritmo del sub 4. Fuerza A en la noche.</span></div></li>
+      <li style="--t:var(--t-sua)"><span class="d">Mié</span><div><b>Fondo medio, 12–15 km</b><span>En Z2. Si quieres montaña, este día va en el Ávila.</span></div></li>
+      <li style="--t:var(--t-cal)"><span class="d">Jue</span><div><b>Series, fartlek o ritmo maratón</b><span>Fuerza B en la noche.</span></div></li>
+      <li style="--t:var(--t-sua)"><span class="d">Vie</span><div><b>Fondo suave, 6–10 km</b><span>En Z2. Ayuno permitido si dura menos de 75 min.</span></div></li>
+      <li style="--t:var(--t-sua)"><span class="d">Sáb</span><div><b>Rodaje pre-fondo, 5–8 km</b><span>Más lento que tu Z2 + 4 strides de 20 s. Suelta las piernas para el domingo.</span></div></li>
+      <li style="--t:var(--t-lar)"><span class="d">Dom</span><div><b>Fondo largo, 25–35 km</b><span>En los de 30, 32 y 35 km, los últimos 8–10 a ritmo maratón: así se sienten los km finales de la carrera.</span></div></li>
+    </ul>
+    <p class="regla">Máximo dos días duros más el fondo largo. Si el sábado amaneces cargada, descansa: el domingo manda.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t-sem">
+    <h2 id="t-sem">Las 11 semanas que quedan</h2>
+    <p class="sub">Los días de calidad y el fondo largo. Los hitos van en dorado.</p>
+    <ul class="wks" id="wks">
+      <li class="wk" data-n="8" style="--c:#2F5B41"><div class="wh"><b>Sem 8</b><span>7–13 dic</span><em>75<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>Fartlek corto</div><div class="hit"><i>Jue</i>Test 10K</div><div class="hit"><i>Dom</i>Primer 25K</div></div></li>
+      <li class="wk" data-n="9" style="--c:#2F5B41"><div class="wh"><b>Sem 9</b><span>14–20 dic</span><em>78<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>6 × 1 km a ritmo 10K</div><div><i>Jue</i>2 × 5 km a ritmo maratón</div><div><i>Dom</i>28 km en La Azulita</div></div></li>
+      <li class="wk" data-n="10" style="--c:#2F5B41"><div class="wh"><b>Sem 10</b><span>21–27 dic</span><em>86<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>8 × 800 m en pista</div><div><i>Jue</i>Fartlek 10 × 2 min</div><div class="hit"><i>Dom</i>Primer 30K, 8 a ritmo maratón</div></div></li>
+      <li class="wk" data-n="11" style="--c:#4A80D9"><div class="wh"><b>Sem 11</b><span>28 dic – 3 ene</span><em>85<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>3 × 3 km a umbral</div><div><i>Jue</i>10 km a ritmo maratón</div><div><i>Dom</i>25 km progresivo</div></div></li>
+      <li class="wk" data-n="12" style="--c:#4A80D9"><div class="wh"><b>Sem 12</b><span>4–10 ene</span><em>60<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>Viaje a Caracas</div><div><i>Jue</i>5 × 1 km a umbral</div><div class="hit"><i>Dom</i>Test 21K</div></div></li>
+      <li class="wk" data-n="13" style="--c:#4A80D9"><div class="wh"><b>Sem 13</b><span>11–17 ene</span><em>91<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>Fartlek 5 × 3 min</div><div><i>Jue</i>3 × 3 km a ritmo maratón</div><div class="hit"><i>Dom</i>32 km, 10 a ritmo maratón</div></div></li>
+      <li class="wk" data-n="14" style="--c:#4A80D9"><div class="wh"><b>Sem 14</b><span>18–24 ene</span><em>73<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>Fartlek suave</div><div><i>Jue</i>5 × 1 km a ritmo 10K</div><div><i>Dom</i>25 km relajados</div></div></li>
+      <li class="wk" data-n="15" style="--c:#E06E96"><div class="wh"><b>Sem 15</b><span>25–31 ene</span><em>88<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>3 × 3 km a umbral</div><div><i>Jue</i>Fartlek 8 × 2 min</div><div class="hit"><i>Dom</i>Ensayo: 35 km, 10 a ritmo maratón</div></div></li>
+      <li class="wk" data-n="16" style="--c:#F2B90F"><div class="wh"><b>Sem 16</b><span>1–7 feb</span><em>74<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>Fartlek suave</div><div><i>Jue</i>2 × 4 km a ritmo maratón</div><div><i>Dom</i>24 km, 8 a ritmo maratón</div></div></li>
+      <li class="wk" data-n="17" style="--c:#F2B90F"><div class="wh"><b>Sem 17</b><span>8–14 feb</span><em>57<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>6 × 800 m</div><div><i>Jue</i>5 km a ritmo maratón</div><div><i>Dom</i>16 km, 4 a ritmo maratón</div></div></li>
+      <li class="wk" data-n="18" style="--c:#F2B90F"><div class="wh"><b>Sem 18</b><span>15–21 feb</span><em>42,2<small>km</small></em></div>
+        <div class="ses"><div><i>Mar</i>4 × 1 km a ritmo maratón</div><div><i>Jue</i>5 km + strides</div><div class="hit"><i>Dom</i>Maratón CAF</div></div></li>
+    </ul>
+    <div class="leyenda" aria-hidden="true">
+      <span><i style="background:#2F5B41"></i>Construcción</span>
+      <span><i style="background:#4A80D9"></i>Específica</span>
+      <span><i style="background:#E06E96"></i>Pico</span>
+      <span><i style="background:#F2B90F"></i>Taper</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-rit">
+    <h2 id="t-rit">Mis ritmos</h2>
+    <p class="sub">En min/km, según la meta.</p>
+    <table class="rit">
+      <tr><th></th><th>3:35</th><th>3:45</th><th>3:55</th></tr>
+      <tr><td>Ritmo maratón</td><td>5:06</td><td>5:20</td><td>5:34</td></tr>
+      <tr><td>Umbral<small>Cómodamente duro</small></td><td>4:50</td><td>5:02</td><td>5:15</td></tr>
+      <tr><td>Ritmo 10K</td><td>4:40</td><td>4:50</td><td>5:00</td></tr>
+      <tr><td colspan="4">Z2<small>Conversacional, FC debajo de 140–145</small></td></tr>
+    </table>
+    <div class="tests">
+      <div class="test"><b>Test 10K · jueves 10 dic</b>45:30 o menos → 3:35<br>Hasta 48:00 → 3:45<br>Hasta 51:00 → 3:55</div>
+      <div class="test"><b>Test 21K · domingo 10 ene</b>Fija tu ritmo de carrera:<br>1:42 o menos → 5:06<br>Hasta 1:47 → 5:20<br>Hasta 1:52 → 5:34</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-com">
+    <h2 id="t-com">Comer y beber</h2>
+    <p class="sub">Se come para rendir. Lo que ensayas en los fondos es lo que comes el día de la carrera.</p>
+    <div class="bloque" style="--c:#8FBF8A">
+      <span class="k">Cada día</span>
+      <ul>
+        <li>Más carbohidrato los días de series y de fondo; menos el lunes.</li>
+        <li>Proteína en cada comida, 4 veces al día.</li>
+        <li>Ayuno solo en rodajes suaves de menos de 75 min.</li>
+      </ul>
+    </div>
+    <div class="bloque" style="--c:#4A80D9">
+      <span class="k">Fondo del domingo</span>
+      <ul>
+        <li><b>Sábado:</b> un puño extra de pasta, arroz o papa en almuerzo y cena.</li>
+        <li><b>2–3 h antes:</b> pan blanco con miel + cambur + café. Agua con electrolitos al despertar.</li>
+        <li><b>Durante</b>, desde el minuto 40–45:</li>
+      </ul>
+      <table class="gh">
+        <tr><td>Diciembre · 25 a 30 km</td><td>40–50 g/h</td></tr>
+        <tr><td>Enero · 21K y 32 km</td><td>50–60 g/h</td></tr>
+        <tr><td>Febrero · 35 km y carrera</td><td>60 g/h</td></tr>
+      </table>
+      <ul>
+        <li>Un gel ≈ 20–25 g. Agua 400–600 ml por hora, con electrolitos.</li>
+        <li><b>Al terminar:</b> carbohidrato + proteína en la primera hora.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-car">
+    <h2 id="t-car">Día de carrera</h2>
+    <ol class="linea">
+      <li><span class="f">Vie 19 y sáb 20</span><span><b>Carga de carbohidrato:</b> arroz, pasta, papa, pan, cambur. Poca fibra y poca grasa.</span></li>
+      <li><span class="f">Sáb 20</span><span>Cena temprana y conocida. Ropa, número y geles listos.</span></li>
+      <li><span class="f">Dom 21</span><span>Agua con electrolitos al despertar. <b>Desayuno 3 h antes</b>, el mismo del ensayo de 35 km.</span></li>
+      <li><span class="f">Salida</span><span>Un gel 15 min antes.</span></li>
+      <li><span class="f">En carrera</span><span><b>Un gel cada 5 km</b> desde el km 5, agua en cada puesto, isotónico a sorbos.</span></li>
+      <li><span class="f">Meta</span><span>Carbohidrato y proteína en la primera hora. A celebrar.</span></li>
+    </ol>
+    <div class="cabeza">
+      <span class="lbl">Mi cabeza en carrera</span>
+      <p>Km 0–10 paciente · km 10–32 distraída con propósito · km 32–42 cazadora.</p>
+    </div>
+  </section>
+
+  <nav class="links" aria-label="Más">
+    <a href="plan-caf.html">Plan día por día</a>
+    <a href="mis-42.html">Mi story del día</a>
+  </nav>
+
+  <footer>Resumen del plan v9 · 6 dic 2026<br>© 2026 Alita</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var START = new Date(2026, 9, 19), RACE = new Date(2027, 1, 21);
+  var TOT = [8.5, 0, 17, 36.5, 38.5, 41, 88, 75, 78, 86, 85, 60, 91, 73, 88, 74, 57, 65.2];
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var dias = Math.round((RACE - hoy) / 864e5);
+  var n = Math.floor((hoy - START) / (7 * 864e5)) + 1;
+  function nkm(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+
+  if (dias > 0) { document.getElementById("s-dias").textContent = dias; }
+  else if (dias === 0) { document.getElementById("s-dias").textContent = "Hoy"; document.getElementById("s-dias-t").textContent = "es la carrera"; }
+  else { document.getElementById("s-dias").textContent = "42K"; document.getElementById("s-dias-t").textContent = "lo lograste"; }
+  var nc = Math.min(Math.max(n, 1), 18);
+  document.getElementById("s-sem").textContent = nc;
+  document.getElementById("s-km").textContent = nkm(TOT[nc - 1]);
+
+  var marcada = n < 8 ? 8 : n;
+  Array.prototype.forEach.call(document.querySelectorAll(".wk"), function (li) {
+    var w = +li.getAttribute("data-n");
+    if (w < n) li.classList.add("past");
+    if (w === marcada) {
+      li.classList.add("now");
+      var t = document.createElement("span"); t.className = "tag";
+      t.textContent = n < 8 ? "próxima" : "esta semana";
+      li.querySelector(".wh span").after(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>
